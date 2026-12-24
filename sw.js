@@ -1,5 +1,5 @@
 // Keeps a copy of the page on the phone, so it opens without waiting for the internet
-const NAME = 'expense-page-2', FILES = ['./', './icon.png'];
+const NAME = 'expense-page-3', FILES = ['./', './icon.png'];
 self.addEventListener('install', (e) => e.waitUntil(caches.open(NAME).then((c) => c.addAll(FILES.map((f) => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting())));
 self.addEventListener('activate', (e) => e.waitUntil((async () => {
   const old = (await caches.keys()).filter((n) => n.startsWith('expense-page-') && n !== NAME);
